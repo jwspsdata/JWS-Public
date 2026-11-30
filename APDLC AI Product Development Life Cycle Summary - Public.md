@@ -1,8 +1,8 @@
 # APDLC: AI Product Development Life Cycle
 ## A Framework for AI-Enabled Products — Public Overview
 
-**Current Version**: v12.2  
-**Status**: Actively developed. The first production engagement (Knowledge Curator) is complete through Build and live in production, and its Build-phase findings drove the v10 elevation of Build to a first-class phase. v11 folded in a cross-project engineering audit; v12 builds out the Evaluate phase, tested against two real systems before release.  
+**Current Version**: v13  
+**Status**: Actively developed. The first production engagement (Knowledge Curator) is complete through Build and live in production, and its Build-phase findings drove the v10 elevation of Build to a first-class phase. v11 folded in a cross-project engineering audit; v12 builds out the Evaluate phase, tested against two real systems before release. v13 folds in the findings of two more real engagements.  
 **Type**: Proprietary methodology framework — this document is a capabilities overview only
 
 ---
@@ -13,7 +13,7 @@
 - **What it is** — a lightweight, risk-proportionate lifecycle and agentic reference architecture for taking AI-enabled products from idea to durable operation.
 - **Where it sits** — the product "outer loop" above the increasingly AI-automated SDLC; it ties together existing standards, patterns, and tools rather than replacing them.
 - **How it governs** — governance scales with assessed risk (enough for a regulated system, not theater for a prototype) and aligns with the NIST AI RMF and the OWASP LLM Top 10. For organizations running ISO/IEC 42001 it produces product-lifecycle evidence, and a published crosswalk states honestly what is covered, what is partial, and where deeper mapping is warranted.
-- **Where it stands** — v12.2, refined through dry runs, a real build, a code-level audit across a portfolio of AI projects, an evaluation build-out checked against two real systems, and a cross-check against comparable lifecycle standards and methods. The first real engagement (Knowledge Curator) has completed Frame, Design, and Build and is live in production, and its learnings are folded back into the framework.
+- **Where it stands** — v13, refined through dry runs, real builds, a code-level audit across a portfolio of AI projects, an evaluation build-out checked against two real systems, and a cross-check against comparable lifecycle standards and methods. The first real engagement (Knowledge Curator) has completed Frame, Design, and Build and is live in production; two later real engagements followed. Their learnings are folded back into the framework.
 - **Who built it** — an architect who has worked through every major tech transformation of the past two decades, where the human and organizational dimension is the recurring blind spot.
 
 ---
@@ -22,7 +22,7 @@
 
 APDLC is a framework I developed around a problem that's now widely reported: companies are struggling to turn AI investment into real ROI. Pilots stall, and systems that do ship often don't hold up in production. In addition, the staggering pace and volume of leading AI practices overwhelms even the most talented delivery teams. The model is rarely the hard part; the work around it is: governance, evaluation, human oversight, operational cost, and the fact that AI systems drift after launch. That work is what APDLC organizes.
 
-APDLC gives that shape a name and a structure. It has been developed across twelve iterations and pressure-tested through structured dry-run engagements — realistic scenarios run end-to-end to find where it breaks before a real build depends on it. Its first production engagement has completed the Frame, Design, and Build phases, with real artifacts, and is now live in production; the build itself surfaced the findings that elevated Build to a first-class phase in v10.
+APDLC gives that shape a name and a structure. It has been developed across thirteen iterations and pressure-tested through structured dry-run engagements — realistic scenarios run end-to-end to find where it breaks before a real build depends on it. Its first production engagement has completed the Frame, Design, and Build phases, with real artifacts, and is now live in production; the build itself surfaced the findings that elevated Build to a first-class phase in v10.
 
 This framework is shaped by a particular vantage point. I have worked through the major enterprise technology transformations of the past two decades — the web, virtualization, cloud, Agile, Lean IT, and DevOps — as an individual contributor, a manager, and a coach. Every one of those waves under-invested in the human and organizational dimension and over-invested in the technology itself. AI is repeating the pattern. APDLC is built by someone who has lived and learned through these major Technology transformations.
 
@@ -86,7 +86,7 @@ APDLC operates at the outer loop — the *product* life cycle that surrounds and
 
 In APDLC, **the amount of governance produced scales with assessed risk, not with effort or team size**.
 
-Every engagement begins with a risk assessment that establishes the tier: internal prototype, production system, customer-facing system, or regulated system. That assessment then drives everything downstream — which artifacts are required, how deeply each phase is executed, which stakeholders must review, and what the approval chain looks like before moving forward.
+Every engagement begins with a risk assessment that establishes one of five tiers: prototype, internal-production, customer-facing non-regulated, customer-facing regulated, or safety-critical. That assessment then drives everything downstream — which artifacts are required, how deeply each phase is executed, which stakeholders must review, and what the approval chain looks like before moving forward.
 
 Lightweight is not the primary goal; honesty about risk is. Too much governance for the risk slows teams down and gets worked around; too little fails when it matters. The right answer is neither "always minimal" nor "always rigorous," but proportionate.
 
@@ -150,8 +150,9 @@ APDLC did not arrive fully formed. The version history reflects real learning:
 - **v11** came from auditing roughly ten of my own AI projects at the code level, checking what each one actually does rather than what its documentation says. The recurring gaps between "tests pass" and "it really works as described" became verification steps in the framework. Named security risks gained concrete defenses. The framework now also holds itself to the same standards it asks of the systems it governs. v11 also cross-checks the framework against Google's 2026 whitepaper on the AI-transformed SDLC, and v11.2 against OpenAI's and Anthropic's AI-native SDLC playbooks. Both describe the inner loop that APDLC's outer loop surrounds.
 - **v12** built out **Evaluate**. The design was researched from primary sources, then checked against a real system (Knowledge Curator, which showed where its evaluation had quietly relied on the owner's eyes), then dry-run on a second (TechGuides, a retrieval system over technical manuals, which showed that reference answers generated from the system's own parser would certify its own errors). Both findings were folded in before release.
 - **v12.1** cross-checked APDLC against comparable lifecycle methods and standards, recorded where they independently agree and where APDLC goes further, and closed the gaps they exposed: a deliberate retirement path, an up-front "is AI the right tool?" question, a way for affected people to learn AI is involved and contest an outcome at higher-risk tiers, and finer-grained evaluation reporting.
+- **v13** folded in the findings of two more real engagements, triaged together and landed in reviewed stages, with every new citation checked against its primary source. It added an economic check at the start (will this pay for itself against the best non-AI option a team could build?); evaluation gates shown to be able to decide before any result exists, so they can't be fitted to the results afterwards; review effort on AI-written code scaled to risk; a named owner, and a duty to stop, for every agent and for the system as a whole; and a defined path for moving a prototype onto real data, a new platform or real users without leaving the lifecycle behind.
 
-Each iteration came from a structured dry-run that exposed a gap, a real build, an audit, or external thinking that I assessed, adapted, and integrated rather than adopted wholesale. A continuous improvement feedback loop is built explicitly into the APDLC. The first production engagement took the framework through a live build, and its Build-phase findings fed directly into v10. A code-level audit across my project portfolio fed v11. Two real systems tested v12's evaluation design before it shipped.
+Each iteration came from a structured dry-run that exposed a gap, a real build, an audit, or external thinking that I assessed, adapted, and integrated rather than adopted wholesale. A continuous improvement feedback loop is built explicitly into the APDLC. The first production engagement took the framework through a live build, and its Build-phase findings fed directly into v10. A code-level audit across my project portfolio fed v11. Two real systems tested v12's evaluation design before it shipped, and two more engagements, one through a cloud-migration rehearsal, shaped v13.
 
 ---
 
@@ -159,7 +160,7 @@ Each iteration came from a structured dry-run that exposed a gap, a real build, 
 
 The framework's first production engagement is **Knowledge Curator** — an agentic system that monitors email, summarizes linked content with Claude, and files curated notes into a structured knowledge vault.
 
-Knowledge Curator exists to keep pace with the very thing this framework wrestles with: the pace of change in AI practice. It summarizes personally currated emerging techniques into a dedicated, isolated vault — kept separate from 15+ years of personal career knowledge — with the eventual goal of connecting that vault to an LLM as a design and challenge partner. APDLC's first real test is itself a tool for staying current.
+Knowledge Curator exists to keep pace with the very thing this framework wrestles with: the pace of change in AI practice. It summarizes personally curated emerging techniques into a dedicated, isolated vault — kept separate from 15+ years of personal career knowledge — with the eventual goal of connecting that vault to an LLM as a design and challenge partner. APDLC's first real test is itself a tool for staying current.
 
 Its Frame, Design, and Build phases are complete, and it is live in production across all three monitored inboxes. Design alone produced a full set of structured artifacts — problem framing, agent and tool contracts, an orchestration graph, a failure-mode catalog, a cost model, escalation and human-approval policies, and a permission matrix — each reviewed against a defined role matrix before the build was authorized. Build then produced the framework's first real Build-phase artifacts (a decision log, a findings log, a workstream closeout discipline) and, through live testing, the findings that reshaped the framework's own Build phase.
 
@@ -200,7 +201,7 @@ If you are reading this to assess capability rather than to use the framework:
 - **Systems thinking at product and architecture altitude simultaneously** — APDLC holds lifecycle concerns and implementation concerns in the same framework without conflating them
 - **Principled opinionation** — every design decision in the framework has a *reason*, and the reasons are grounded in actual failure modes, not preferences
 - **Domain-agnostic pattern recognition** — the same core concerns (risk posture, HITL strategy, evaluation, cost, auditability) appear in every AI-enabled product regardless of domain; APDLC surfaces them without prescribing domain-specific answers
-- **Iterative methodology development** — v12 is the result of treating the framework itself as a product with its own feedback loop. The Build phase was reshaped by findings from the framework's own first real build, then by a code-level audit that turned the same scrutiny back on the framework itself. The Evaluate phase was tested against real systems before it was released.
+- **Iterative methodology development** — v13 is the result of treating the framework itself as a product with its own feedback loop. The Build phase was reshaped by findings from the framework's own first real build, then by a code-level audit that turned the same scrutiny back on the framework itself. The Evaluate phase was tested against real systems before it was released.
 
 ---
 
@@ -208,7 +209,7 @@ If you are reading this to assess capability rather than to use the framework:
 
 The operational details of the framework — the facilitation guides, artifact templates, decision logic, and reference architecture specifics — are proprietary and not published here. This overview is intended to convey the thinking behind APDLC and the problems it addresses, not to reproduce it.
 
-For discussion of the framework, engagements, or licensing, contact the John Spangler directly.
+For discussion of the framework, engagements, or licensing, contact John Spangler directly.
 
 ---
 
@@ -223,5 +224,5 @@ Full background: [linkedin.com/in/johnwspangler](https://www.linkedin.com/in/joh
 ---
 
 *Author: John W. Spangler*  
-*Version: 12.2 (October 2026)*  
+*Version: 13 (November 2026)*  
 *Status: Actively developed; first production engagement (Knowledge Curator) complete through Build and live in production*
