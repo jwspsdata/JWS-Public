@@ -91,7 +91,31 @@ A production-ready Streamlit application that uses Claude to generate structured
 
 **Stack:** Python 3.11+, Anthropic Claude API, PyMuPDF, Streamlit
 
-### 5) AWS EC2 + Docker Deployment
+### 5) TechGuides: Procedure-Complete Retrieval for Technical Manuals
+
+[TechGuides/](TechGuides/)
+
+A public-domain RAG proof of concept for answering maintenance questions over HMMWV technical manuals while preserving every step and bound safety block for a procedure.
+
+**Live demo:** [jws-ai-portfolio.streamlit.app](https://jws-ai-portfolio.streamlit.app/), under **TechGuides**
+
+**Highlights:**
+- Structure-aware parsing instead of fixed-size document chunking
+- Hybrid dense and BM25 retrieval with whole-procedure expansion
+- Corrective relevance judging, ambiguity handling, and bounded retries
+- Code-verified completeness checks for every step and safety block
+- Source-page images and a live retrieval trace panel
+- Evaluation report, automated tests, CI, graceful degradation, and secret handling
+
+**Stack:** Python, PyMuPDF, sentence-transformers, rank-bm25, Anthropic Claude, Pydantic, Streamlit
+
+#### TechGuides Documentation
+
+- [PUBLIC_README.md](TechGuides/PUBLIC_README.md) — project overview, design principles, evaluation results, engineering practices, and deployment summary.
+- [RAG_ARCHITECTURE.md](TechGuides/RAG_ARCHITECTURE.md) — technical walkthrough of structure-aware ingestion, hybrid retrieval, procedure expansion, corrective RAG, completeness verification, and disconnected operation.
+- [TECHGUIDES_AWS_DEPLOYMENT_PUBLIC.md](TechGuides/TECHGUIDES_AWS_DEPLOYMENT_PUBLIC.md) — the actual cost-conscious EC2/ECR/SSM deployment and the architectural gap from demo to production.
+
+### 6) AWS EC2 + Docker Deployment
 
 [AWS-Deploy/](AWS-Deploy/)
 
