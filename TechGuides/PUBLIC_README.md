@@ -79,7 +79,7 @@ The system was put through a formal evaluation: an evaluation plan with targets 
 
 ## How it was built
 
-TechGuides was built using **APDLC**, the AI Product Development Life Cycle (see the [public overview](APDLC%20AI%20Product%20Development%20Life%20Cycle%20Summary%20-%20Public.md)). The lifecycle [...]
+TechGuides was built using **APDLC**, the AI Product Development Life Cycle (see the [public overview](../APDLC%20AI%20Product%20Development%20Life%20Cycle%20Summary%20-%20Public.md)). The lifecycle [...]
 
 ## Stack
 
